@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <!--css-->
+    <link rel="stylesheet" href="css/style.css" />
+    <!--js-->
+    <script src="js/jquery-4.0.0.min.js"></script>
+    <script src="js/jQcustom.js"></script>
+    <!--Gsap CDN-->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollSmoother.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/SplitText.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/Observer.min.js"></script>
+    <!--구글폰트-->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@100..900&family=Racing+Sans+One&family=Story+Script&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!--header: wrapper 밖, 위에 고정-->
+    <header>
+      <h1>
+        <a href="index.html"><img src="img/로고투명.png" alt="로고" /></a>
+      </h1>
+      <ul class="menu">
+        <li><a href="#">메뉴1</a></li>
+        <li><a href="#">메뉴2</a></li>
+        <li><a href="#">메뉴3</a></li>
+        <li><a href="#">메뉴4</a></li>
+        <li><a href="#">메뉴5</a></li>
+      </ul>
+      <div class="ham">
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+    </header>
+
+    <div id="smooth-wrapper">
+      <h2 class="title">G’s Focus</h2>
+
+      <div id="smooth-content">
+        <!--visual-->
+        <section class="visual">
+          <div class="box box-a" data-speed="clamp(0.2)">
+            <img src="img/note.png" />
+          </div>
+          <div class="box box-b" data-speed="clamp(0.3)">
+            <img src="img/note.png" />
+          </div>
+          <div class="box box-c" data-speed="clamp(0.4)">
+            <img src="img/note.png" />
+          </div>
+          <div class="box box-d" data-speed="clamp(0.9)">
+            <img src="img/note.png" />
+          </div>
+          <div class="box box-e" data-speed="clamp(0.8)">
+            <img src="img/note.png" />
+          </div>
+          <div class="box box-f" data-speed="clamp(0.8)">
+            <img src="img/note.png" />
+          </div>
+
+          <img
+            class="shape shape01"
+            data-speed="1.5"
+            src="img/note.png"
+            alt=""
+          />
+          <img
+            class="shape shape02"
+            data-speed="1.5"
+            src="img/note.png"
+            alt=""
+          />
+          <img
+            class="shape shape03"
+            data-speed="1.5"
+            src="img/note.png"
+            alt=""
+          />
+          <img
+            class="shape shape04"
+            data-speed="1.5"
+            src="img/note.png"
+            alt=""
+          />
+        </section>
+
+        <!--나머지 섹션들-->
+        <div id="container">
+          <section class="page01">
+            <div class="con01_text">
+              <div class="text">
+                새로운 기술을 배우고 끊임없이 시도하며 디자인과 기술이 조화를
+                이루는 더 나은 웹을 만들어갑니다.
+              </div>
+              <div class="flower">
+                <img src="img/flower.png" alt="꽃" />
+              </div>
+            </div>
+          </section>
+          <section class="page02">
+            <h2>INTRODUCTION</h2>
+            <ul>
+              <li class="left">
+                <ul>
+                  <li>안녕하세요,</li>
+                  <li>
+                    <span>웹퍼블리셔 & 웹디자이너</span>에 도전하고 있는
+                    김가원입니다.<br />디자이너로서 제가 추구하는 세 가지 가치로
+                    요약합니다.
+                  </li>
+                  <li>
+                    <span>빠른.</span>디자인이란 마케팅의 일부로 시기를 놓쳐서는
+                    좋은 디자인이라고 할 수 없습니다. 그렇기에 마감을 맞추는
+                    것을 중요한 가치로 봅니다.
+                  </li>
+                  <li>
+                    <span>정리된.</span>깔끔하고 보기 편한, 언제나 사용자를
+                    고려하는 디자인을 위해 최선을 다합니다. 사용할 수 없는
+                    디자인은 의미가 없기 때문입니다.
+                  </li>
+                  <li>
+                    <span>범위가 넓은.</span>단순히 한 분야에서만이 아닌 웹,
+                    편집, 그래픽을 넘나드는 다양한 디자인이 가능하며 분야를
+                    가리지 않고 작업이 가능합니다.
+                  </li>
+                </ul>
+                <div><span>자격증</span>GTQ 1급</div>
+              </li>
+              <li class="mid">
+                <img src="img/ex.jpg" alt="자기소개사진" />
+              </li>
+            </ul>
+            <div class="down">
+              <ul>
+                <li></li>
+              </ul>
+            </div>
+          </section>
+          <section class="page03">page03</section>
+          <section class="page04">
+            <div class="cubeup">
+              <div class="cube">
+                <div class="face front">
+                  <img src="img/로고투명.png" alt="로고" />
+                </div>
+                <div class="face back">
+                  <img src="img/로고투명.png" alt="로고" />
+                </div>
+                <div class="face right">
+                  <img src="img/로고투명.png" alt="로고" />
+                </div>
+                <div class="face left">
+                  <img src="img/로고투명.png" alt="로고" />
+                </div>
+                <div class="face top">
+                  <img src="img/로고투명.png" alt="로고" />
+                </div>
+                <div class="face bottom">
+                  <img src="img/로고투명.png" alt="로고" />
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+    <ul id="navi">
+      <li><span>top</span></li>
+      <li><span>Page01</span></li>
+      <li><span>Page02</span></li>
+      <li><span>Page03</span></li>
+      <li><span>Page04</span></li>
+    </ul>
+
+    <script src="js/custom.js"></script>
+  </body>
+</html>
