@@ -28,7 +28,7 @@ $(function () {
     }
   });
   //네비
-   let base = -200;
+  let base = -200;
 
   $("section").eq(0).addClass("ok");
 
@@ -70,6 +70,20 @@ $(function () {
         $("section").removeClass("ok");
         $("section").eq(i).addClass("ok");
       }
+    }
+  });
+
+  //page 옆에서 글 들어오기
+
+  $(window).on("scroll", function () {
+    let sc = $(window).scrollTop();
+    let pos01 = $(".page02").offset().top;
+
+    if (sc >= pos01 - 300) {
+      // 화면에 들어오기 300px 전에 실행
+      $(".page02").addClass("on");
+    } else {
+      $(".page02").removeClass("on");
     }
   });
 });

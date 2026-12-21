@@ -21,6 +21,12 @@ body {
   font-family: "Noto Sans KR", sans-serif;
   font-family: "Story Script", sans-serif;
 }
+body {
+  -webkit-overflow-scrolling: touch;
+  overflow-scrolling: touch;
+  overflow-x: hidden;
+  overflow-y: scroll;
+}
 
 section {
   width: 100%;
@@ -74,7 +80,7 @@ header a {
 /* visual */
 .visual {
   position: relative;
-  height: 300vh;
+  height: 200vh;
   min-height: auto;
   background: linear-gradient(to top, transparent, #000);
   font-family: "Racing Sans One", sans-serif;
@@ -159,11 +165,11 @@ header a {
   height: auto;
 }
 
-#container .page02 {
-  /* background-color: lightseagreen; */
-}
+/* #container .page01 {
+ height:50vh;
+} */
 #container .page03 {
-  background-color: lightgreen;
+  /* background-color: lightgreen; */
 }
 #container .page04 {
   background-color: rgb(60, 60, 228);
@@ -192,6 +198,7 @@ header a {
   perspective: 500px;
   margin-top: 400px;
   font-family: "Jua", sans-serif;
+  white-space: pre;
 }
 
 .button-wrapper {
@@ -219,15 +226,53 @@ header a {
   }
 }
 
+div:hover .char {
+  animation: up 2s;
+  display: inline-block;
+  animation-delay: calc(0.1s * var(--char-index));
+}
+@keyframes up {
+  0% {
+    transform: translateX(0px);
+    opacity: 0;
+  }
+  25% {
+    transform: translateX(30px);
+    opacity: 0.5;
+  }
+
+  75% {
+    transform: translateX(-30px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(0px);
+    opacity: 1;
+  }
+}
+
 /*page02 con02*/
+.page02 {
+  width: 100%;
+  margin: 0px auto;
+}
 .page02 > ul {
   display: flex;
+  width: 90%;
+  margin: 0px auto;
 }
 .page02 > ul > li {
-  width: calc(100% / 3);
+  width: calc(100% / 2);
   padding: 30px;
+  opacity: 0;
+  transform: translateX(-100px); /* 시작 위치 (옆에서 들어올 방향) */
+  transition: 1s;
 }
-.left ul {
+.page02.on > ul > li {
+  opacity: 1;
+  transform: translateX(0); /* 제자리로 */
+}
+.page02.left ul {
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -236,7 +281,129 @@ header a {
   color: rgb(24, 157, 209);
   font-weight: 700;
 }
+.right .icon {
+  display: flex;
+  gap: 10px;
+}
+.right .my {
+  max-width: 500px;
+  max-height: 500px;
+  margin: 0px auto;
+}
+.right img {
+  object-fit: cover;
+}
+/*page02 하단 아이콘*/
+.down {
+  margin: 20px;
+}
+.down .icon {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 200px);
+  place-items: center;
+  gap: 10px;
+  width: 90%;
+  margin: 0px auto;
+}
+.down .icon li {
+  display: flex;
+  border: 1px solid #ccc;
+  padding: 5px 10px;
+  gap: 10px;
+}
+.down img {
+  width: 25px;
+  height: 25px;
+  filter: grayscale(1);
+  transition: 0.5s;
+}
+.down .icon li:hover img {
+  filter: grayscale(0);
+}
+.web {
+  margin: 20px;
+  display: flex;
+}
+.web li {
+  height: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 10px 8px;
+  justify-content: center;
+  background:
+    linear-gradient(#000, #000) top right / 0 1px no-repeat,
+    linear-gradient(#000, #000) bottom left / 0 1px no-repeat,
+    linear-gradient(#000, #000) top left / 1px 0 no-repeat,
+    linear-gradient(#000, #000) bottom right / 1px 0 no-repeat;
+  transition: background-size 0.5s;
+}
+.web li:hover {
+  background-size:
+    100% 1px,
+    100% 1px,
+    1px 100%,
+    1px 100%;
+  transform: translate(1px 1px);
+  box-shadow: 1px 1px 3px #94909065;
+}
+
 /*page03 con03*/
+.page03 {
+  width: 90%;
+  margin: 0px auto;
+  text-align: center;
+  position: relative;
+}
+.page03 span {
+  color: red;
+}
+.logotxt {
+  position: absolute;
+  right: 200px;
+  top: 300px;
+}
+.logotxt2 {
+  position: absolute;
+  left: 200px;
+  top: 500px;
+}
+.solution img {
+  width: 170px;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 50%;
+  animation: flow 2s infinite linear;
+}
+.solution .imgBox2 {
+  animation: flow 4s infinite linear;
+}
+.solution .imgBox3 {
+  animation: flow 3s infinite linear;
+}
+@keyframes flow {
+  0% {
+    transform: translateY(-10px);
+  }
+  50% {
+    transform: translateY(10px);
+  }
+  100% {
+    transform: translateY(-10px);
+  }
+}
+
+.solution li:nth-of-type(1) {
+  margin-left: 50%;
+}
+.solution li:nth-of-type(2) {
+  margin-right: 300px;
+}
+.solution li:nth-of-type(3) {
+  margin-left: 30%;
+}
+
+/*3D큐브*/
 .cubeup {
   width: 200px;
   height: 200px;
@@ -271,6 +438,7 @@ header a {
 }
 .cube .back {
   transform: rotateY(180deg) translateZ(100px);
+  background: rgba(221, 90, 90, 0.5);
 }
 .cube .left {
   transform: rotateY(-90deg) translateZ(100px);
@@ -293,7 +461,130 @@ header a {
     transform: rotateX(360deg) rotateY(360deg);
   }
 }
+/*page04*/
 
+.intro {
+  display: flex;
+  align-items: flex-start; /* 추가 */
+  background-color: #ccc;
+}
+.intro .left {
+  width: 50%;
+  height: 100vh;
+  padding-top: 100px;
+  text-align: center;
+}
+.intro .right {
+  width: 50%;
+}
+.intro .right li {
+  height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+}
+.intro .right li:nth-of-type(1) {
+  background-color: lightblue;
+}
+.intro .right li:nth-of-type(2) {
+  background-color: lightyellow;
+}
+.intro .right li:nth-of-type(3) {
+  background-color: lightgreen;
+}
+/*page05*/
+.page05 .nav {
+  width: 100%;
+  height: 60px;
+  position: fixed;
+  top: 0;
+  z-index: 999;
+  display: flex;
+  color: #fff;
+  background: #000;
+  justify-content: space-between;
+}
+
+.page05 .nav-links {
+  display: flex;
+}
+
+.page05 .slides-wrapper {
+  margin-top: 63px;
+}
+
+.page05 .image {
+  width: 50%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  margin-top: 2.5rem;
+}
+
+.page05 .section {
+  width: 100%;
+  height: calc(100vh - 64px);
+  display: flex;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 1.5em;
+  text-align: center;
+  position: relative;
+  box-sizing: border-box;
+  background: var(--color-grey);
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.page05 p {
+  max-width: 40ch;
+  padding: 2rem;
+}
+
+.section-inner {
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.section-2 .section-inner {
+  height: auto;
+  padding-bottom: 20vh;
+}
+
+.section-2 {
+  background: var(--color-scroll-pink-lt);
+  color: var(--dark);
+}
+
+.section-1 {
+  background: var(--light);
+  color: var(--dark);
+}
+
+.section-4 {
+  background: var(--color-text-purple);
+  color: var(--dark);
+}
+.page05 .height {
+  border: dashed 2px grey;
+  padding: 1rem;
+  padding-bottom: 5rem;
+}
+
+.section h1 {
+  font-size: max(4rem, min(12vw + 1rem, 16rem));
+  font-weight: 600;
+  margin: 0 auto;
+}
+
+.page05 img {
+  border-radius: 8px;
+}
+/*page04*/
+/*page04*/
 /* 태블릿 + 모바일 공통 (햄버거 메뉴) */
 @media (max-width: 1199px) {
   header {

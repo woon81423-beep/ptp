@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <!--Gsap CDN-->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollSmoother.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/SplitText.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/Observer.min.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        -webkit-overflow-scrolling: touch;
+        overflow-scrolling: touch;
+      }
+
+      body {
+        overflow-x: hidden;
+        overflow-y: scroll;
+      }
+
+      .page05 .nav {
+        width: 100%;
+        height: 60px;
+        position: fixed;
+        top: 0;
+        z-index: 999;
+        display: flex;
+        color: #fff;
+        background: #000;
+        justify-content: space-between;
+      }
+
+     .page05 .nav-links {
+        display: flex;
+      }
+
+     .page05 .slides-wrapper {
+        margin-top: 63px;
+      }
+
+      .page05 .image {
+        width: 50%;
+        aspect-ratio: 1/1;
+        object-fit: cover;
+        margin-top: 2.5rem;
+      }
+
+      .page05 .section {
+        width: 100%;
+        height: calc(100vh - 64px);
+        display: flex;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 1.5em;
+        text-align: center;
+        position: relative;
+        box-sizing: border-box;
+        background: var(--color-grey);
+        overflow: hidden;
+        border-radius: 10px;
+      }
+
+      .page05 p {
+        max-width: 40ch;
+        padding: 2rem;
+      }
+
+      .section-inner {
+        height: 100%;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .section-2 .section-inner {
+        height: auto;
+        padding-bottom: 20vh;
+      }
+
+      .section-2 {
+        background: var(--color-scroll-pink-lt);
+        color: var(--dark);
+      }
+
+      .section-1 {
+        background: var(--light);
+        color: var(--dark);
+      }
+
+      .section-4 {
+        background: var(--color-text-purple);
+        color: var(--dark);
+      }
+      .page05 .height {
+        border: dashed 2px grey;
+        padding: 1rem;
+        padding-bottom: 5rem;
+      }
+
+      .section h1 {
+        font-size: max(4rem, min(12vw + 1rem, 16rem));
+        font-weight: 600;
+        margin: 0 auto;
+      }
+
+     .page05 img {
+        border-radius: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="page05 slides-wrapper">
+      <div class="section section-1">
+        <div class="section-content">
+          <div class="section-inner">
+            <h1>Section 1</h1>
+            <img
+              class="image"
+              src="https://assets.codepen.io/16327/portrait-image-3.jpg"
+              alt=""
+            />
+          </div>
+        </div>
+      </div>
+      <div class="section section-2">
+        <div class="section-content">
+          <div class="section-inner">
+            <h1>Section 2</h1>
+
+            <p>
+              This section is long with text content and needs to be scrollable
+              within before the next slide comes in.
+            </p>
+           
+            <p>
+              This section is long with text content and needs to be scrollable
+              within before the next slide comes in.
+            </p>
+            <p>
+              This section is long with text content and needs to be scrollable
+              within before the next slide comes in.
+            </p>
+            <p>
+              This section is long with text content and needs to be scrollable
+              within before the next slide comes in.
+            </p>
+            <p>
+              This section is long with text content and needs to be scrollable
+              within before the next slide comes in.
+            </p>
+            <p>
+              This section is long with text content and needs to be scrollable
+              within before the next slide comes in.
+            </p>
+            <p>This is the end...</p>
+          </div>
+        </div>
+      </div>
+      <div class="section section-3">
+        <div class="section-content">
+          <div class="section-inner">
+            <h1>Section 3</h1>
+            <img
+              class="image"
+              src="https://assets.codepen.io/16327/portrait-image-4.jpg"
+              alt=""
+            />
+          </div>
+        </div>
+      </div>
+      <div class="section section-4">
+        <div class="section-content">
+          <div class="section-inner">
+            <h1>Section 4</h1>
+            <img
+              class="image"
+              src="https://assets.codepen.io/16327/portrait-image-2.jpg"
+              alt=""
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      gsap.registerPlugin(ScrollTrigger);
+
+      var panels = gsap.utils.toArray(".section");
+      panels.pop();
+
+      panels.forEach((panel, i) => {
+        let innerpanel = panel.querySelector(".section-inner");
+
+        let panelHeight = innerpanel.offsetHeight;
+        console.log(panelHeight);
+
+        let windowHeight = window.innerHeight;
+
+        let difference = panelHeight - windowHeight;
+
+        let fakeScrollRatio =
+          difference > 0 ? difference / (difference + windowHeight) : 0;
+
+        if (fakeScrollRatio) {
+          panel.style.marginBottom = panelHeight * fakeScrollRatio + "px";
+        }
+
+        let tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: panel,
+            start: "bottom bottom",
+            end: () =>
+              fakeScrollRatio ? `+=${innerpanel.offsetHeight}` : "bottom top",
+            pinSpacing: false,
+            pin: true,
+            scrub: true,
+          },
+        });
+
+        if (fakeScrollRatio) {
+          tl.to(innerpanel, {
+            yPercent: -100,
+            y: window.innerHeight,
+            duration: 1 / (1 - fakeScrollRatio) - 1,
+            ease: "none",
+          });
+        }
+        tl.fromTo(
+          panel,
+          { scale: 1, opacity: 1 },
+          { scale: 0.7, opacity: 0.5, duration: 0.9 },
+        ).to(panel, { opacity: 0, duration: 0.1 });
+      });
+    </script>
+  </body>
+</html>
