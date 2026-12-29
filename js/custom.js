@@ -79,56 +79,45 @@ ScrollTrigger.create({
   end: "bottom bottom",
   pin: ".intro .left",
   pinSpacing: false,
-  markers: true,
 });
 
 //page05
-섹션별;
-gsap.registerPlugin(ScrollTrigger);
+const book = new St.PageFlip(document.getElementById("book"), {
+  width: 800,
+  height: 800,
+  showCover: false,
+});
+book.loadFromHTML(document.querySelectorAll(".page"));
 
-var panels = gsap.utils.toArray(".section");
-panels.pop();
 
-panels.forEach((panel, i) => {
-  let innerpanel = panel.querySelector(".section-inner");
 
-  let panelHeight = innerpanel.offsetHeight;
-  console.log(panelHeight);
+//page6
+const page6 = document.querySelector(".page6");
+const cols = page6.querySelectorAll(".col");
+const left = cols[0].querySelectorAll(".panel");
+const right = cols[1].querySelectorAll(".panel");
 
-  let windowHeight = window.innerHeight;
+function updatePanels(self) {
+  const scrolled = self.progress * (self.end - self.start);
 
-  let difference = panelHeight - windowHeight;
-
-  let fakeScrollRatio =
-    difference > 0 ? difference / (difference + windowHeight) : 0;
-
-  if (fakeScrollRatio) {
-    panel.style.marginBottom = panelHeight * fakeScrollRatio + "px";
-  }
-
-  let tl = gsap.timeline({
-    scrollTrigger: {
-      trigger: panel,
-      start: "bottom bottom",
-      end: () =>
-        fakeScrollRatio ? `+=${innerpanel.offsetHeight}` : "bottom top",
-      pinSpacing: false,
-      pin: true,
-      scrub: true,
-    },
+  left.forEach((panel, i) => {
+    const show = scrolled > i * innerHeight + 50;
+    panel.classList.toggle("onn", show);
+    right[i]?.classList.toggle("onn", show);
   });
+}
 
-  if (fakeScrollRatio) {
-    tl.to(innerpanel, {
-      yPercent: -100,
-      y: window.innerHeight,
-      duration: 1 / (1 - fakeScrollRatio) - 1,
-      ease: "none",
-    });
-  }
-  tl.fromTo(
-    panel,
-    { scale: 1, opacity: 1 },
-    { scale: 0.7, opacity: 0.5, duration: 0.9 },
-  ).to(panel, { opacity: 0, duration: 0.1 });
+const page6ST = ScrollTrigger.create({
+  trigger: page6,
+  start: "top top",
+  end: () => "+=" + left.length * innerHeight,
+  pin: true,
+  anticipatePin: 1,
+  onUpdate: updatePanels,
+  onRefresh: updatePanels,
+});
+
+//page7
+document.querySelectorAll(".page7 .flow").forEach((flow) => {
+  flow.innerHTML += flow.innerHTML;
 });

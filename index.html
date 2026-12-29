@@ -32,7 +32,8 @@
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     />
- 
+    <!--page_flip-->
+    <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
   </head>
   <body>
     <!--header: wrapper 밖, 위에 고정-->
@@ -41,11 +42,14 @@
         <a href="index.html"><img src="img/로고투명.png" alt="로고" /></a>
       </h1>
       <ul class="menu">
+        <li><a href="#">Home</a></li>
         <li><a href="#">메뉴1</a></li>
         <li><a href="#">메뉴2</a></li>
         <li><a href="#">메뉴3</a></li>
         <li><a href="#">메뉴4</a></li>
         <li><a href="#">메뉴5</a></li>
+        <li><a href="#">메뉴6</a></li>
+        <li><a href="#">메뉴7</a></li>
       </ul>
       <div class="ham">
         <div></div>
@@ -61,46 +65,46 @@
         <!--visual-->
         <section class="visual">
           <div class="box box-a" data-speed="clamp(0.2)">
-            <img src="img/note.png" />
+            <img src="img/note (1).png" />
           </div>
           <div class="box box-b" data-speed="clamp(0.3)">
-            <img src="img/note.png" />
+            <img src="img/note (2).png" />
           </div>
           <!-- <div class="box box-c" data-speed="clamp(0.4)">
             <img src="img/note.png" />
           </div> -->
           <div class="box box-d" data-speed="clamp(0.9)">
-            <img src="img/note.png" />
+            <img src="img/note (7).png" />
           </div>
           <div class="box box-e" data-speed="clamp(0.8)">
-            <img src="img/note.png" />
+            <img src="img/note (6).png" />
           </div>
           <div class="box box-f" data-speed="clamp(0.8)">
-            <img src="img/note.png" />
+            <img src="img/note (8).png" />
           </div>
 
           <img
             class="shape shape01"
             data-speed="1.5"
-            src="img/note.png"
+            src="img/note (4).png"
             alt=""
           />
           <img
             class="shape shape02"
             data-speed="1.5"
-            src="img/note.png"
+            src="img/note (3).png"
             alt=""
           />
           <img
             class="shape shape03"
             data-speed="1.5"
-            src="img/note.png"
+            src="img/note (5).png"
             alt=""
           />
           <img
             class="shape shape04"
             data-speed="1.5"
-            src="img/note.png"
+            src="img/note (9).png"
             alt=""
           />
         </section>
@@ -111,7 +115,7 @@
             <div class="con01_text">
               <div class="text" data-splitting>
                 새로운 기술을 배우고 끊임없이 시도하며<br />
-                디자인과 기술이 조화를 이루는 더 나은 웹을 만들어갑니다.
+                디자인과 기술이 조화를 이루는<br />더 나은 웹을 만들어갑니다.
               </div>
               <div class="flower">
                 <img src="img/flower.png" alt="꽃" />
@@ -210,13 +214,12 @@
                 <img src="img/makelogo (3).png" alt="" />
               </li>
             </ul>
+
             <p class="logotxt">
-              <span>중요한 곳에 시선을</span><br />
+              <span>중요한 곳에 시선을.</span><br /><br />
               가원의 이니셜 G와 W를<br />
               카메라 뷰파인더로 감싸고
-            </p>
-            <p class="logotxt2">
-              사진에서 구도를 잡듯,<br />
+              <br />사진에서 구도를 잡듯,<br />
               웹에서도 무엇을<br />
               먼저 보여줄지 정하는 사람이라는<br />
               의미로 만들었습니다.
@@ -248,89 +251,279 @@
           </section>
           <section class="page04 intro">
             <div class="left">
-              <h1>ABOUT US</h1>
-              <p>우리들의 이야기를 소개합니다</p>
+              <h3>프로젝트</h3>
+              <p>Clone coding</p>
             </div>
             <ul class="right">
-              <li>01</li>
-              <li>02</li>
-              <li>03</li>
-              <li>04</li>
-              <li>05</li>
+              <li>
+                <h4>한국 관광공사 클론페이지</h4>
+                <!--태블릿모형-->
+                <div class="screen">
+                  <div class="camera"></div>
+                  <div class="display" id="screen">
+                    <iframe id="website" src="https://33mall.vercel.app/">
+                    </iframe>
+                    <div class="guide">마우스를 올려주세요</div>
+                  </div>
+                </div>
+                <div class="mokup_txt">
+                  <a href="#"
+                    ><div>
+                      <i class="fa-regular fa-file-lines"></i>
+                      <p>기획서</p>
+                    </div></a
+                  >
+                  <a href="#"
+                    ><div>
+                      <i class="fa-regular fa-file-lines"></i>
+                      <p>기획서</p>
+                    </div></a
+                  >
+                </div>
+              </li>
+              <li>
+                <h4>한국 관광공사 클론페이지</h4>
+                <!--태블릿모형-->
+                <div class="screen">
+                  <div class="camera"></div>
+                  <div class="display" id="screen">
+                    <iframe id="website" src="https://33mall.vercel.app/">
+                    </iframe>
+                    <div class="guide">마우스를 올려주세요</div>
+                  </div>
+                </div>
+                <div class="mokup_txt">
+                  <a href="#"
+                    ><div>
+                      <i class="fa-regular fa-file-lines"></i>
+                      <p>기획서</p>
+                    </div></a
+                  >
+                  <a href="#"
+                    ><div>
+                      <i class="fa-regular fa-file-lines"></i>
+                      <p>기획서</p>
+                    </div></a
+                  >
+                </div>
+              </li>
+              <li>
+                <h4>한국 관광공사 클론페이지</h4>
+                <!--태블릿모형-->
+                <div class="screen">
+                  <div class="camera"></div>
+                  <div class="display" id="screen">
+                    <iframe id="website" src="https://33mall.vercel.app/">
+                    </iframe>
+                    <div class="guide">마우스를 올려주세요</div>
+                  </div>
+                </div>
+                <div class="mokup_txt">
+                  <a href="#"
+                    ><div>
+                      <i class="fa-regular fa-file-lines"></i>
+                      <p>기획서</p>
+                    </div></a
+                  >
+                  <a href="#"
+                    ><div>
+                      <i class="fa-regular fa-file-lines"></i>
+                      <p>기획서</p>
+                    </div></a
+                  >
+                </div>
+              </li>
             </ul>
           </section>
-         <section class="page05 slides-wrapper">
-      <div class="section section-1">
-        <div class="section-content">
-          <div class="section-inner">
-            <h1>Section 1</h1>
-            <img
-              class="image"
-              src="https://assets.codepen.io/16327/portrait-image-3.jpg"
-              alt=""
-            />
-          </div>
-        </div>
-      </div>
-      <div class="section section-2">
-        <div class="section-content">
-          <div class="section-inner">
-            <h1>Section 2</h1>
-
-            <p>
-              This section is long with text content and needs to be scrollable
-              within before the next slide comes in.
-            </p>
+          <section class="page05">
+            <div id="book">
+              <div class="page">
+                <div class="card">
+                  <div class="card_img">
+                    <img src="img/mokup/mokup.png" alt="홈페이지화면" />
+                  </div>
+                  <div class="info">
+                    <h3>국립해양박물관</h3>
+                    <ul>
+                      <li>
+                        구현기술 : html, css, jQuery, figma, Photoshop,
+                        illustrator
+                      </li>
+                      <li>제작기간 : 3주</li>
+                      <li>페이지수 : 메인페이지</li>
+                      <li>본인기여도 : 100%</li>
+                      <li>
+                        브라우저 호환성 : Chrome, Mozilla, Opera, Edge, Safari
+                      </li>
+                      <li>특징 : scroll snap, fullpage</li>
+                    </ul>
+                    <div class="btns">
+                      <a href="#" target="_blank">홈페이지 보기</a>
+                      <a href="#" target="_blank">기획문서 보기</a>
+                    </div>
+                    <p>1pg</p>
+                  </div>
+                </div>
+              </div>
+              <div class="page">
+                <div class="card">
+                  <div class="card_img">
+                    <img src="img/mokup/mokup.png" alt="홈페이지화면" />
+                  </div>
+                  <div class="info">
+                    <h3>국립해양박물관</h3>
+                    <ul>
+                      <li>
+                        구현기술 : html, css, jQuery, figma, Photoshop,
+                        illustrator
+                      </li>
+                      <li>제작기간 : 3주</li>
+                      <li>페이지수 : 메인페이지</li>
+                      <li>본인기여도 : 100%</li>
+                      <li>
+                        브라우저 호환성 : Chrome, Mozilla, Opera, Edge, Safari
+                      </li>
+                      <li>특징 : scroll snap, fullpage</li>
+                    </ul>
+                    <div class="btns">
+                      <a href="#" target="_blank">홈페이지 보기</a>
+                      <a href="#" target="_blank">기획문서 보기</a>
+                    </div>
+                    <p>2pg</p>
+                  </div>
+                </div>
+              </div>
+              <div class="page">
+                <div class="card">
+                  <div class="card_img">
+                    <img src="img/mokup/mokup.png" alt="홈페이지화면" />
+                  </div>
+                  <div class="info">
+                    <h3>국립해양박물관</h3>
+                    <ul>
+                      <li>
+                        구현기술 : html, css, jQuery, figma, Photoshop,
+                        illustrator
+                      </li>
+                      <li>제작기간 : 3주</li>
+                      <li>페이지수 : 메인페이지</li>
+                      <li>본인기여도 : 100%</li>
+                      <li>
+                        브라우저 호환성 : Chrome, Mozilla, Opera, Edge, Safari
+                      </li>
+                      <li>특징 : scroll snap, fullpage</li>
+                    </ul>
+                    <div class="btns">
+                      <a href="#" target="_blank">홈페이지 보기</a>
+                      <a href="#" target="_blank">기획문서 보기</a>
+                    </div>
+                    <p>3pg</p>
+                  </div>
+                </div>
+              </div>
+              <div class="page">
+                <div class="card">
+                  <div class="card_img">
+                    <img src="img/mokup/mokup.png" alt="홈페이지화면" />
+                  </div>
+                  <div class="info">
+                    <h3>국립해양박물관</h3>
+                    <ul>
+                      <li>
+                        구현기술 : html, css, jQuery, figma, Photoshop,
+                        illustrator
+                      </li>
+                      <li>제작기간 : 3주</li>
+                      <li>페이지수 : 메인페이지</li>
+                      <li>본인기여도 : 100%</li>
+                      <li>
+                        브라우저 호환성 : Chrome, Mozilla, Opera, Edge, Safari
+                      </li>
+                      <li>특징 : scroll snap, fullpage</li>
+                    </ul>
+                    <div class="btns">
+                      <a href="#" target="_blank">홈페이지 보기</a>
+                      <a href="#" target="_blank">기획문서 보기</a>
+                    </div>
+                    <p>4pg</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="page6">
+            <div class="stage">
+              <div class="col">
+                <div class="title">
+                  <p>AI-Ready CMS</p>
+                  <h2>S-CMS로 운영은 쉽게,<br />전문성은 높게.</h2>
+                </div>
+                <div class="track">
+                  <!-- 왼쪽 1 -->
+                  <div class="panel">
+                    <div class="card">그림 1 (Meta 키워드)</div>
+                  </div>
+                  <!-- 왼쪽 2 -->
+                  <div class="panel"><div class="card">그림 2</div></div>
+                  <!-- 왼쪽 2 -->
+                  <div class="panel"><div class="card">그림 3</div></div>
+                  <!-- 왼쪽 2 -->
+                  <div class="panel"><div class="card">그림 4</div></div>
+                </div>
+              </div>
+              <div class="col">
+                <div class="track">
+                  <!-- 오른쪽 1 -->
+                  <div class="panel info">
+                    <h3>검색 최적화 관리</h3>
+                    <p>검색에 필요한 정보를 AI가 생성하고 관리합니다.</p>
+                  </div>
+                  <!-- 오른쪽 2 -->
+                  <div class="panel info">
+                    <h3>두 번째 제목</h3>
+                    <p>두 번째 설명을 적어주세요.</p>
+                  </div>
+                  <!-- 오른쪽 2 -->
+                  <div class="panel info">
+                    <h3>세 번째 제목</h3>
+                    <p>세 번째 설명을 적어주세요.</p>
+                  </div>
+                  <!-- 오른쪽 2 -->
+                  <div class="panel info">
+                    <h3>네 번째 제목</h3>
+                    <p>네 번째 설명을 적어주세요.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="page7">
+            <div class="lane">
+              <div class="flow">
+                <div class="mobile"><img src="img/page07 (1).jpg" /></div>
+                <div class="mobile"><img src="img/page07 (2).jpg" /></div>
+                <div class="mobile"><img src="img/page07 (3).png" /></div>
+              </div>
+            </div>
+            <div class="lane">
+              <div class="flow">
+                <div class="mobile"><img src="img/page07 (4).png" /></div>
+                <div class="mobile"><img src="img/page07 (5).png" /></div>
+                <div class="mobile"><img src="img/page07 (6).png" /></div>
+              </div>
+            </div>
+            <div class="lane">
+              <div class="flow">
+                <div class="mobile"><img src="img/page07 (3).png" /></div>
+                <div class="mobile"><img src="img/page07 (2).jpg" /></div>
+                <div class="mobile"><img src="img/page07 (1).jpg" /></div>
+              </div>
+            </div>
            
-            <p>
-              This section is long with text content and needs to be scrollable
-              within before the next slide comes in.
-            </p>
-            <p>
-              This section is long with text content and needs to be scrollable
-              within before the next slide comes in.
-            </p>
-            <p>
-              This section is long with text content and needs to be scrollable
-              within before the next slide comes in.
-            </p>
-            <p>
-              This section is long with text content and needs to be scrollable
-              within before the next slide comes in.
-            </p>
-            <p>
-              This section is long with text content and needs to be scrollable
-              within before the next slide comes in.
-            </p>
-            <p>This is the end...</p>
-          </div>
-        </div>
-      </div>
-      <div class="section section-3">
-        <div class="section-content">
-          <div class="section-inner">
-            <h1>Section 3</h1>
-            <img
-              class="image"
-              src="https://assets.codepen.io/16327/portrait-image-4.jpg"
-              alt=""
-            />
-          </div>
-        </div>
-      </div>
-      <div class="section section-4">
-        <div class="section-content">
-          <div class="section-inner">
-            <h1>Section 4</h1>
-            <img
-              class="image"
-              src="https://assets.codepen.io/16327/portrait-image-2.jpg"
-              alt=""
-            />
-          </div>
-        </div>
-      </div>
-    </section>
+          </section>
+          <section class="page8">
+끝입니다.
+          </section>
         </div>
       </div>
     </div>
@@ -340,6 +533,9 @@
       <li><span>Page02</span></li>
       <li><span>Page03</span></li>
       <li><span>Page04</span></li>
+      <li><span>Page05</span></li>
+      <li><span>Page06</span></li>
+      <li><span>Page07</span></li>
     </ul>
 
     <script src="js/custom.js"></script>

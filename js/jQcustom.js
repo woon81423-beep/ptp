@@ -73,13 +73,13 @@ $(function () {
     }
   });
 
-  //page 옆에서 글 들어오기
+  //page2 아래서 글 들어오기
 
   $(window).on("scroll", function () {
     let sc = $(window).scrollTop();
     let pos01 = $(".page02").offset().top;
 
-    if (sc >= pos01 - 300) {
+    if (sc >= pos01 - 500) {
       // 화면에 들어오기 300px 전에 실행
       $(".page02").addClass("on");
     } else {

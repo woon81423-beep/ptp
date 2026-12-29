@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>S-CMS 스크롤 섹션</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: #161616;
+        color: #fff;
+        font-family: Pretendard, "Apple SD Gothic Neo", sans-serif;
+        word-break: keep-all;
+      }
+
+      .stage {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        overflow: hidden;
+      }
+      .col {
+        position: relative;
+        min-width: 0;
+      }
+
+      .col + .col {
+        border-left: 1px solid #333;
+        transition-delay: 0.3s;
+      }
+      
+      .title {
+        position: absolute;
+        top: 8vh;
+        left: 6%;
+      }
+      .title h2 {
+        font-size: clamp(26px, 3.6vw, 56px);
+        line-height: 1.35;
+      }
+      .track {
+        position: absolute;
+        inset: 35% 0 0 0;
+        overflow: hidden;
+      }
+      .panel {
+        position: absolute;
+        inset: 0;
+        background: #161616;
+        padding: 0 10%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        transform: translateY(100%);
+        transition: transform 0.8s;
+      }
+      .panel.onn {
+        transform: translateY(0);
+      } /* on이 붙으면 올라옴 */
+      .card {
+        background: #2b2421;
+        border-radius: 14px;
+        padding: 24px;
+      }
+      .info h3 {
+        font-size: 24px;
+        margin-bottom: 16px;
+      }
+      .info p {
+        color: #bbb;
+        line-height: 1.8;
+      }
+      @media (max-width: 700px) {
+        .stage {
+          grid-template-columns: 1fr;
+          grid-template-rows: 65% 35%;
+        }
+        .col + .col .track {
+          inset: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="split">
+      <div class="stage">
+        <div class="col">
+          <div class="title">
+            <p>AI-Ready CMS</p>
+            <h2>S-CMS로 운영은 쉽게,<br />전문성은 높게.</h2>
+          </div>
+          <div class="track">
+            <!-- 왼쪽 1 -->
+            <div class="panel">
+              <div class="card">그림 1 (Meta 키워드)</div>
+            </div>
+            <!-- 왼쪽 2 -->
+            <div class="panel"><div class="card">그림 2</div></div>
+            <!-- 왼쪽 2 -->
+            <div class="panel"><div class="card">그림 2</div></div>
+            <!-- 왼쪽 2 -->
+            <div class="panel"><div class="card">그림 2</div></div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="track">
+            <!-- 오른쪽 1 -->
+            <div class="panel info">
+              <h3>검색 최적화 관리</h3>
+              <p>검색에 필요한 정보를 AI가 생성하고 관리합니다.</p>
+            </div>
+            <!-- 오른쪽 2 -->
+            <div class="panel info">
+              <h3>두 번째 제목</h3>
+              <p>두 번째 설명을 적어주세요.</p>
+            </div>
+            <!-- 오른쪽 2 -->
+            <div class="panel info">
+              <h3>두 번째 제목</h3>
+              <p>두 번째 설명을 적어주세요.</p>
+            </div>
+            <!-- 오른쪽 2 -->
+            <div class="panel info">
+              <h3>두 번째 제목</h3>
+              <p>두 번째 설명을 적어주세요.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="spacer">다음 섹션</div>
+
+    <script>
+      const section = document.querySelector(".split");
+      const left = section.querySelectorAll(".col:first-child .panel");
+      const right = section.querySelectorAll(".col:last-child .panel");
+
+      // 패널이 2개면 높이는 300vh
+      section.style.height = (left.length + 1) * 100 + "vh";
+
+      window.addEventListener("scroll", () => {
+        // 이 섹션 안에서 얼마나 내려왔는지(px)
+        const scrolled = -section.getBoundingClientRect().top;
+
+        left.forEach((panel, i) => {
+          // i번째 패널은 화면 i개 높이만큼 내려오면 등장
+          const show = scrolled > i * innerHeight + 50;
+          panel.classList.toggle("on", show);
+          right[i].classList.toggle("on", show);
+        });
+      });
+    </script>
+  </body>
+</html>

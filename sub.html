@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>폰 화면 갤러리</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      .wall {
+        height: 100vh;
+        overflow: hidden;
+        background: #3ccf5e;
+        display: flex;
+        justify-content: center;
+        gap: 4vw;
+      }
+      .col {
+        width: 17vw;
+        min-width: 150px;
+        flex-shrink: 0;
+      }
+      .track {
+        animation: move 24s linear infinite;
+      }
+      .col:nth-child(even) .track {
+        animation-direction: reverse;
+      }
+      .col:nth-child(2) {
+        margin-top: -12vw;
+      }
+      .col:nth-child(3) {
+        margin-top: -4vw;
+      }
+      .col:nth-child(4) {
+        margin-top: -18vw;
+      }
+      @keyframes move {
+        to {
+          transform: translateY(-50%);
+        }
+      }
+      .col:hover .track { animation-play-state: paused; }
+
+      .phone {
+        aspect-ratio: 9 / 19;
+        margin-bottom: 4vw; /* gap 대신 margin: 반복이 끊기지 않음 */
+        border: 0.5vw solid #111;
+        border-radius: 2.2vw;
+        overflow: hidden;
+        background: var(--bg, #111);
+        color: #fff;
+        font: 700 1.6vw/1.2 sans-serif;
+        display: flex;
+        align-items: flex-end;
+        padding: 1.2vw;
+      }
+      /* 실제 화면 캡처를 넣으면 꽉 채워짐 */
+      .phone:has(img) {
+        padding: 0;
+      }
+      .phone img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .track {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="wall">
+      <div class="col">
+        <div class="track">
+          <div
+            class="phone"
+            style="--bg: linear-gradient(160deg, #8b1e12, #140807)"
+          >
+            Grain Archive
+          </div>
+          <div class="phone" style="--bg: #2457e6">Featured Album</div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="track">
+          <div class="phone" style="--bg: #161616">Intro</div>
+          <div class="phone" style="--bg: #2457e6">False Memory</div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="track">
+          <div class="phone" style="--bg: linear-gradient(#f5a21b, #b4560a)">
+            Silhouettes
+          </div>
+          <div class="phone" style="--bg: #161616">End of reel</div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="track">
+          <div class="phone" style="--bg: #ff8a1f">Grain Archive</div>
+          <div class="phone" style="--bg: #d9d2cc">Portrait</div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      // 각 줄을 복제해서 끊김 없이 반복
+      document.querySelectorAll(".track").forEach((track) => {
+        track.innerHTML += track.innerHTML;
+      });
+    </script>
+  </body>
+</html>
